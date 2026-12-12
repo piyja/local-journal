@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Save to Stillnote</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <span class="mark">s</span><span>stillnote</span
+        ><span class="local-label">ON THIS DEVICE</span>
+      </header>
+      <section class="page-card" aria-live="polite">
+        <p id="page-host" class="page-host">Checking current page…</p>
+        <h1 id="page-title">Loading page</h1>
+        <div id="file-summary" class="file-summary"></div>
+        <p id="file-note" class="file-note">
+          Page text and supported images are saved locally.
+        </p>
+      </section>
+      <button id="save" disabled>Checking page…</button>
+      <p id="status" role="status">Nothing is saved until you click Save.</p>
+      <p class="privacy">
+        Your browser asks before images are read from a website.
+      </p>
+      <script src="popup.js"></script>
+    </main>
+  </body>
+</html>

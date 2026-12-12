@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Stillnote Page Saver",
+  "version": "0.2.0",
+  "description": "Save webpage text and images to your local Stillnote journal.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["http://127.0.0.1:3001/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "Save page to Stillnote",
+    "default_popup": "popup.html"
+  }
+}

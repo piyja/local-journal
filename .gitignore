@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.server-dist/
+data/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.stillnote.pid
+.stillnote.port
+.stillnote.log

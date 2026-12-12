@@ -1,0 +1,98 @@
+[
+  {
+    "id": "agentic-plan-01",
+    "kind": "journal",
+    "title": "I mapped the exam before picking a course",
+    "body": "I mapped the current NVIDIA Agentic AI certification before choosing what to build. The biggest blueprint areas are agent architecture and development (15% each), followed by evaluation and deployment (13% each). I am using those weights to guide practice, while treating the published percentages as subject to change.",
+    "daysAgo": 70,
+    "topics": ["Certification plan", "Exam blueprint", "Learning strategy"],
+    "mood": "Motivated"
+  },
+  {
+    "id": "agentic-plan-02",
+    "kind": "journal",
+    "title": "Weeks 1–2: build one useful tool-using agent",
+    "body": "I built a small study-planner agent that searches notes, drafts a weekly schedule, and shows its tool calls. The workflow checks the retrieved evidence before it responds, limits which tools it can use, and asks for approval before changing the calendar. I am comparing a simple tool loop with a two-agent design instead of assuming more agents are better.",
+    "daysAgo": 56,
+    "topics": ["Agent architecture", "Tool use", "Human oversight"],
+    "mood": "Curious"
+  },
+  {
+    "id": "agentic-plan-03",
+    "kind": "journal",
+    "title": "Weeks 3–4: ground answers in useful sources",
+    "body": "The planner sounded certain even when a saved note was stale. I added retrieval with source links and a rule to say when evidence is missing. My next evaluation set covers stale, missing, conflicting, and prompt-injection content, with expected evidence for each case.",
+    "daysAgo": 42,
+    "topics": ["Knowledge integration", "RAG", "Reliability"],
+    "mood": "Focused"
+  },
+  {
+    "id": "agentic-plan-04",
+    "kind": "journal",
+    "title": "Week 5: orchestration should earn its complexity",
+    "body": "I tested a researcher and planner as separate agents. Clear roles helped, while duplicated summaries added latency without improving the plan. I added a routing rule, shared evidence format, and stop condition, then compared the result with a single agent on the same tasks.",
+    "daysAgo": 35,
+    "topics": [
+      "Multi-agent workflows",
+      "Planning and memory",
+      "Failure handling"
+    ],
+    "mood": "Thoughtful"
+  },
+  {
+    "id": "agentic-plan-05",
+    "kind": "journal",
+    "title": "Week 6: make evaluation repeatable",
+    "body": "I wrote repeatable eval cases with expected evidence, tool-call limits, and cases where the right action is to ask for clarification. I am tracking task success, groundedness, latency, and cost, plus whether the agent followed the tool policy. A polished answer does not count if it skipped the source check.",
+    "daysAgo": 28,
+    "topics": ["Evaluation", "Observability", "Reliability"],
+    "mood": "Practical"
+  },
+  {
+    "id": "agentic-plan-06",
+    "kind": "journal",
+    "title": "Weeks 7–8: practice safe deployment",
+    "body": "For the capstone I added a read-only mode, tool allow-lists, input checks, and an audit trail. The agent can propose a study plan, but I approve edits. I am testing recovery when retrieval is slow, a tool fails, or the model repeats itself, and checking that monitoring exposes those failures.",
+    "daysAgo": 14,
+    "topics": ["Deployment", "Safety and guardrails", "Human oversight"],
+    "mood": "Cautious"
+  },
+  {
+    "id": "agentic-source-01",
+    "kind": "source",
+    "title": "NVIDIA source note: Agentic AI certification",
+    "body": "Source note checked 13 December 2026. NVIDIA lists NCP-AAI as an intermediate professional certification with a remotely proctored, 120-minute exam of 60–70 questions priced at $200. The listed prerequisites include 1–2 years in AI/ML and hands-on production-agent experience. The page covers architecture, development, evaluation, deployment, planning and memory, knowledge integration, NVIDIA platforms, operations, safety, and human oversight. The registration area still labels availability as coming soon; recheck the official page before booking.",
+    "daysAgo": 0,
+    "topics": ["Certification plan", "Exam blueprint", "NVIDIA resources"],
+    "mood": "Informed",
+    "sourceUrl": "https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/"
+  },
+  {
+    "id": "agentic-source-02",
+    "kind": "source",
+    "title": "NVIDIA source note: Generative AI learning path",
+    "body": "Source note checked 13 December 2026. NVIDIA's certification preparation page currently recommends Building RAG Agents With LLMs, Evaluating RAG and Semantic Search Systems, Building Agentic AI Applications With LLMs, Adding New Knowledge to LLMs, and Introduction to Deploying RAG Pipelines for Production at Scale. NVIDIA's broader developer path also includes a workshop on building AI agents with multimodal models. Course availability, format, and price can change; use the live links for planning.",
+    "daysAgo": 0,
+    "topics": ["Learning resources", "Agent development", "NVIDIA resources"],
+    "mood": "Encouraged",
+    "sourceUrl": "https://www.nvidia.com/en-us/learn/learning-path/generative-ai-llm/"
+  },
+  {
+    "id": "agentic-plan-07",
+    "kind": "journal",
+    "title": "Week 9: the capstone is a study coach, not an autopilot",
+    "body": "The capstone now retrieves a source-backed topic, proposes a short practice task, records my result, and updates the next week's plan only after I approve it. That makes memory useful without letting the agent rewrite its own goals unnoticed. I am documenting trade-offs and failure cases for a short architecture review.",
+    "daysAgo": 7,
+    "topics": ["Capstone", "Memory", "Human oversight", "Evaluation"],
+    "mood": "Proud"
+  },
+  {
+    "id": "agentic-plan-08",
+    "kind": "journal",
+    "title": "Week 10: review gaps before I schedule anything",
+    "body": "I will use a timed practice set to find weak areas, revisit the official blueprint, and repeat the capstone checks. A ten-week calendar is only a demo plan: NVIDIA's page describes substantial AI/ML and production-agent experience as a prerequisite, so I need to assess that honestly and verify exam availability before registering.",
+    "daysAgo": 1,
+    "topics": ["Certification plan", "Exam readiness", "Responsible practice"],
+    "mood": "Grounded"
+  }
+]

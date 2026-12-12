@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f1" />
+    <title>Stillnote · Agentic AI learning path</title>
+    <style>
+      :root {
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: #21332a;
+        background: #f5f6f1;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --muted: #758278;
+        --line: #e4e9e1;
+        --green: #51775d;
+        --gold: #d4a84e;
+        --lav: #9386ae;
+        --paper: #fff;
+        --ink: #21332a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+      a {
+        color: inherit;
+      }
+      .shell {
+        max-width: 1380px;
+        margin: auto;
+        padding: 0 36px 64px;
+      }
+      .top {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+      }
+      .mark {
+        width: 30px;
+        height: 30px;
+        background: #dfe9dc;
+        color: var(--green);
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+      }
+      .mark svg {
+        width: 18px;
+      }
+      .top-note {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .top-note b {
+        font-weight: 600;
+        color: #5e7864;
+      }
+      .hero {
+        padding: 52px 0 30px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 30px;
+      }
+      .kicker {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.9px;
+        color: #829184;
+      }
+      .hero h1 {
+        font:
+          400 clamp(38px, 5vw, 63px)/1.02 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -1.6px;
+        margin: 17px 0 12px;
+        color: #26382d;
+      }
+      .hero h1 em {
+        color: #658366;
+        font-weight: 400;
+      }
+      .hero p {
+        max-width: 650px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: #778279;
+        margin: 0;
+      }
+      .hero-flag {
+        border: 1px solid #dfe7dc;
+        background: #edf2eb;
+        color: #59745d;
+        border-radius: 999px;
+        padding: 9px 13px;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin: 18px 0 24px;
+      }
+      .stat {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 16px 18px;
+      }
+      .stat strong {
+        font:
+          400 27px Georgia,
+          serif;
+        color: #3b5f45;
+      }
+      .stat span {
+        display: block;
+        color: #8a958b;
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-top: 5px;
+      }
+      .plan-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: #e9eee6;
+        border: 1px solid #dfe7dc;
+        border-radius: 11px;
+        padding: 14px 17px;
+        margin-bottom: 24px;
+      }
+      .plan-icon {
+        width: 31px;
+        height: 31px;
+        flex: none;
+        border-radius: 9px;
+        background: #d9e5d6;
+        color: #56765b;
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+      }
+      .plan-bar strong {
+        display: block;
+        font-size: 11px;
+        color: #49664e;
+        margin-bottom: 3px;
+      }
+      .plan-bar span {
+        font-size: 10px;
+        color: #7a877c;
+        line-height: 1.55;
+      }
+      .plan-bar a {
+        margin-left: auto;
+        color: #5d7b62;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 34px 0 13px;
+      }
+      .section-head h2 {
+        font:
+          400 25px Georgia,
+          serif;
+        margin: 0;
+        color: #34473a;
+      }
+      .section-head p {
+        font-size: 10px;
+        color: #89948a;
+        margin: 5px 0 0;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 9px;
+        color: #788479;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7d9a7a;
+      }
+      .dot.topic {
+        background: var(--gold);
+      }
+      .dot.mood {
+        background: var(--lav);
+      }
+      .dot.source {
+        background: #527b73;
+        border-radius: 2px;
+      }
+      .graph-wrap {
+        position: relative;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: auto;
+        box-shadow: 0 10px 32px #33442e08;
+      }
+      .graph-wrap svg {
+        display: block;
+        width: 100%;
+        min-width: 920px;
+      }
+      .edge {
+        stroke: #dbe4d9;
+        stroke-width: 1.35;
+        transition: opacity 0.2s;
+      }
+      .edge.dim {
+        opacity: 0.08;
+      }
+      .node {
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+      .node.dim {
+        opacity: 0.2;
+      }
+      .node text {
+        font:
+          10px system-ui,
+          sans-serif;
+        fill: #738076;
+        pointer-events: none;
+      }
+      .node.entry text {
+        fill: #4a5e4d;
+      }
+      .node circle {
+        fill: #829c7d;
+        stroke: #fff;
+        stroke-width: 3;
+      }
+      .node.topic circle {
+        fill: #d7b66e;
+      }
+      .node.mood circle {
+        fill: #a79bbb;
+      }
+      .node.source rect {
+        fill: #527b73;
+        stroke: #fff;
+        stroke-width: 3;
+      }
+      .node.selected circle,
+      .node.selected rect,
+      .node:hover circle,
+      .node:hover rect {
+        stroke: #314c38;
+        stroke-width: 3;
+      }
+      .col-label {
+        font:
+          700 9px system-ui,
+          sans-serif;
+        letter-spacing: 1.6px;
+        fill: #a2aba1;
+      }
+      .graph-empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #8b968b;
+        font-size: 12px;
+      }
+      .graph-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 10px 3px;
+        color: #929b92;
+        font-size: 9px;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 14px;
+        margin-top: 17px;
+      }
+      .detail-card,
+      .sources-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 21px 22px;
+      }
+      .detail-tag {
+        font-size: 9px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        color: #829184;
+      }
+      .detail-card h3 {
+        font:
+          400 21px/1.3 Georgia,
+          serif;
+        margin: 10px 0;
+        color: #3b5040;
+      }
+      .detail-card p {
+        font-size: 12px;
+        color: #758078;
+        line-height: 1.8;
+        margin: 0;
+        white-space: pre-wrap;
+      }
+      .detail-meta {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+      }
+      .pill {
+        border: 1px solid #e6ebe4;
+        background: #f7f8f5;
+        border-radius: 999px;
+        color: #758274;
+        padding: 5px 8px;
+        font-size: 9px;
+      }
+      .source-link {
+        display: inline-flex;
+        margin-top: 14px;
+        color: #527b73;
+        font-size: 10px;
+        text-decoration: none;
+      }
+      .source-link:hover {
+        text-decoration: underline;
+      }
+      .sources-card h3 {
+        font:
+          400 19px Georgia,
+          serif;
+        margin: 0 0 12px;
+        color: #3b5040;
+      }
+      .source-item {
+        padding: 12px 0;
+        border-top: 1px solid #edf0ea;
+      }
+      .source-item:first-of-type {
+        border-top: 0;
+      }
+      .source-item a {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        text-decoration: none;
+        color: #526b57;
+      }
+      .source-item a:hover {
+        text-decoration: underline;
+      }
+      .source-item p {
+        font-size: 10px;
+        line-height: 1.6;
+        color: #879188;
+        margin: 5px 0 0;
+      }
+      .sources-note {
+        padding: 10px 11px;
+        background: #f8f6ef;
+        border-radius: 8px;
+        color: #8d8061;
+        font-size: 9px;
+        line-height: 1.6;
+        margin-top: 12px;
+      }
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .week {
+        position: relative;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 13px 13px 15px;
+        min-height: 110px;
+      }
+      .week:before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: 15px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #83a17d;
+        border: 2px solid #f5f6f1;
+      }
+      .week b {
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: #759077;
+        text-transform: uppercase;
+      }
+      .week span {
+        display: block;
+        font:
+          400 14px/1.35 Georgia,
+          serif;
+        color: #45574a;
+        margin-top: 8px;
+      }
+      .week small {
+        display: block;
+        font-size: 9px;
+        line-height: 1.5;
+        color: #8a948b;
+        margin-top: 5px;
+      }
+      .end-note {
+        margin-top: 24px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: #969f96;
+        font-size: 9px;
+      }
+      .end-note a {
+        color: #758a75;
+        text-decoration: none;
+      }
+      @media (max-width: 760px) {
+        .shell {
+          padding: 0 17px 40px;
+        }
+        .top {
+          height: 62px;
+        }
+        .top-note {
+          font-size: 9px;
+        }
+        .hero {
+          padding: 37px 0 17px;
+          grid-template-columns: 1fr;
+          gap: 14px;
+        }
+        .hero-flag {
+          justify-self: start;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .section-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .details {
+          grid-template-columns: 1fr;
+        }
+        .timeline {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .plan-bar {
+          align-items: flex-start;
+        }
+        .plan-bar a {
+          align-self: center;
+        }
+        .graph-foot {
+          flex-direction: column;
+        }
+        .end-note {
+          flex-direction: column;
+        }
+      }
+    </style>
+    <style>
+      .blueprint-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        margin: 18px 0 30px;
+      }
+      .blueprint-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .blueprint-head h3 {
+        font:
+          400 20px Georgia,
+          serif;
+        color: #3b5040;
+        margin: 0;
+      }
+      .blueprint-head p,
+      .blueprint-note {
+        font-size: 10px;
+        line-height: 1.6;
+        color: #879188;
+        margin: 6px 0 0;
+      }
+      .as-of {
+        font-size: 9px;
+        color: #718275;
+        white-space: nowrap;
+      }
+      .weight-grid {
+        display: grid;
+        grid-template-columns: minmax(210px, 1.1fr) 2fr 48px;
+        align-items: center;
+        gap: 10px 14px;
+      }
+      .weight-label {
+        font-size: 10px;
+        color: #5e6f61;
+      }
+      .weight-track {
+        height: 9px;
+        background: #edf1eb;
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .weight-bar {
+        height: 100%;
+        width: var(--weight);
+        background: linear-gradient(90deg, #789878, #b2c39e);
+        border-radius: 99px;
+      }
+      .weight-value {
+        font-size: 10px;
+        font-weight: 700;
+        color: #4f6b54;
+        text-align: right;
+      }
+      .blueprint-note {
+        border-top: 1px solid #edf0ea;
+        padding-top: 12px;
+        margin-top: 16px;
+      }
+      .graph-wrap {
+        background-color: #fffefa;
+        background-image: radial-gradient(#e4eae1 0.8px, transparent 0.8px);
+        background-size: 20px 20px;
+        overflow: auto;
+      }
+      .graph-wrap svg {
+        display: block;
+        width: 100%;
+        min-width: 920px;
+        height: clamp(540px, 68vh, 760px);
+        touch-action: none;
+        cursor: grab;
+      }
+      .graph-wrap svg:active {
+        cursor: grabbing;
+      }
+      .edge {
+        stroke: #b9c9b8;
+        stroke-width: 1.3;
+        stroke-opacity: 0.72;
+      }
+      .node text {
+        paint-order: stroke;
+        stroke: #fffefa;
+        stroke-width: 5px;
+        stroke-linejoin: round;
+      }
+      .node.entry text {
+        font-weight: 550;
+      }
+      @media (max-width: 600px) {
+        .blueprint-card {
+          padding: 16px;
+        }
+        .blueprint-head {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .weight-grid {
+          grid-template-columns: minmax(130px, 1fr) minmax(70px, 1fr) 38px;
+          gap: 10px;
+        }
+        .weight-label {
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="top">
+        <div class="brand">
+          <span class="mark"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            >
+              <path
+                d="M20.5 3.5C12 3.5 5 6.7 5 13.2a5.3 5.3 0 0 0 5.3 5.3C16.8 18.5 20.5 11 20.5 3.5Z"
+              />
+              <path d="M3.5 21c2.8-5.3 6.2-8.5 11-11" /></svg></span
+          >stillnote
+        </div>
+        <div class="top-note">
+          <b>LOCAL-FIRST DEMO</b> · fictional learning journal
+        </div>
+      </header>
+      <section class="hero">
+        <div>
+          <div class="kicker">
+            LEARNING IN PUBLIC · A FICTIONAL STUDY JOURNAL
+          </div>
+          <h1>A path to <em>Agentic AI</em><br />certification.</h1>
+          <p>
+            A fictional builder maps NVIDIA's current Agentic AI certification
+            blueprint to a source-grounded study coach. The demo graph links
+            practical work—multi-agent coordination, retrieval, evaluation,
+            deployment, and oversight—to the themes and reflections behind the
+            plan.
+          </p>
+        </div>
+        <div class="hero-flag">NCP-AAI · NVIDIA-Certified Professional</div>
+      </section>
+      <section class="stats" aria-label="Demo summary">
+        <div class="stat">
+          <strong id="statEntries">—</strong><span>Journal notes</span>
+        </div>
+        <div class="stat">
+          <strong id="statSources">—</strong><span>Official source notes</span>
+        </div>
+        <div class="stat">
+          <strong id="statTopics">—</strong><span>Learning themes</span>
+        </div>
+        <div class="stat">
+          <strong>10 wk</strong><span>Illustrative plan</span>
+        </div>
+      </section>
+      <div class="plan-bar">
+        <div class="plan-icon">✳</div>
+        <div>
+          <strong>One capstone ties the plan together</strong
+          ><span
+            >Build a study coach that retrieves current sources, runs repeatable
+            evaluations, tracks failures, and asks for approval before changing
+            the learner's plan.</span
+          >
+        </div>
+        <a href="#study-plan">See study plan ↓</a>
+      </div>
+      <div class="section-head">
+        <div>
+          <h2>The learning graph</h2>
+          <p>
+            Entries, topics, and moods float into clusters through their
+            connections. Drag nodes to rearrange; drag empty space to pan and
+            scroll to zoom.
+          </p>
+        </div>
+        <div class="legend">
+          <span><i class="dot"></i> Journal</span
+          ><span><i class="dot source"></i> NVIDIA source note</span
+          ><span><i class="dot topic"></i> Topic</span
+          ><span><i class="dot mood"></i> Mood</span>
+        </div>
+      </div>
+      <section class="graph-wrap" aria-label="Interactive journal graph">
+        <svg
+          id="graph"
+          viewBox="0 0 1060 700"
+          role="img"
+          aria-label="Interactive floating graph of fictional Agentic AI learning entries, sources, topics, and moods"
+        ></svg>
+        <div id="graphEmpty" class="graph-empty">Loading the demo graph…</div>
+      </section>
+      <div class="graph-foot">
+        <span
+          >Connected entries draw together around shared themes and moods.</span
+        ><span
+          >Drag to explore · scroll to zoom · select a node to open its
+          details.</span
+        >
+      </div>
+      <section class="blueprint-card" aria-labelledby="blueprint-title">
+        <div class="blueprint-head">
+          <div>
+            <h3 id="blueprint-title">Current exam blueprint weights</h3>
+            <p>
+              Use the published percentages to prioritize practice; they
+              describe the share of exam questions by domain.
+            </p>
+          </div>
+          <span class="as-of">Checked 13 Dec 2026</span>
+        </div>
+        <div
+          class="weight-grid"
+          id="weightGrid"
+          role="list"
+          aria-label="NVIDIA Agentic AI exam domain weights"
+        ></div>
+        <p class="blueprint-note">
+          The percentages below match NVIDIA's published table and add to 98%.
+          The source page does not explain the remaining 2%; confirm the live
+          blueprint before booking.
+        </p>
+      </section>
+      <section class="details">
+        <article id="detail" class="detail-card" aria-live="polite"></article>
+        <aside class="sources-card">
+          <h3>Official NVIDIA pages</h3>
+          <div id="sourceList"></div>
+          <div class="sources-note">
+            The source notes summarize the linked pages. Exam availability,
+            prerequisites, and course details can change; confirm them on
+            NVIDIA's site before planning or registering.
+          </div>
+        </aside>
+      </section>
+      <section id="study-plan">
+        <div class="section-head">
+          <div>
+            <h2>A focused study sequence</h2>
+            <p>
+              A fictional sequence weighted toward the biggest blueprint
+              domains, not a guarantee of exam readiness. NVIDIA describes 1–2
+              years of AI/ML experience and hands-on production-agent work as
+              prerequisites.
+            </p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="week">
+            <b>Phase 1</b><span>Architecture + development</span
+            ><small
+              >Design tool-using agents; compare single- and multi-agent
+              patterns</small
+            >
+          </div>
+          <div class="week">
+            <b>Phase 2</b><span>Build grounded workflows</span
+            ><small
+              >RAG, data handling, multimodal inputs, source-backed
+              answers</small
+            >
+          </div>
+          <div class="week">
+            <b>Phase 3</b><span>Evaluate and tune</span
+            ><small
+              >Benchmark task success, groundedness, latency, and failure
+              recovery</small
+            >
+          </div>
+          <div class="week">
+            <b>Phase 4</b><span>Deploy and scale</span
+            ><small
+              >Inference choices, observability, reliability, and
+              operations</small
+            >
+          </div>
+          <div class="week">
+            <b>Capstone</b><span>Study coach</span
+            ><small
+              >Human approval, safety guardrails, transparent evidence
+              trail</small
+            >
+          </div>
+          <div class="week">
+            <b>Review</b><span>Map gaps to weights</span
+            ><small>Practice more on the highest-weight domains</small>
+          </div>
+          <div class="week">
+            <b>Before booking</b><span>Check readiness</span
+            ><small
+              >Verify experience prerequisites, price, exam format, and
+              availability</small
+            >
+          </div>
+        </div>
+      </section>
+      <footer class="end-note">
+        <span>All journal writing here is fictional demo content.</span
+        ><a
+          href="https://www.nvidia.com/en-us/learn/certification/agentic-ai-professional/"
+          target="_blank"
+          rel="noreferrer"
+          >NVIDIA certification page ↗</a
+        >
+      </footer>
+    </main>
+    <script>
+      const esc = (value) =>
+        String(value).replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      const svgNS = "http://www.w3.org/2000/svg";
+      const examWeights = [
+        ["Agent Architecture and Design", 15],
+        ["Agent Development", 15],
+        ["Evaluation and Tuning", 13],
+        ["Deployment and Scaling", 13],
+        ["Cognition, Planning, and Memory", 10],
+        ["Knowledge Integration and Data Handling", 10],
+        ["NVIDIA Platform Implementation", 7],
+        ["Run, Monitor, and Maintain", 5],
+        ["Safety, Ethics, and Compliance", 5],
+        ["Human-AI Interaction and Oversight", 5],
+      ];
+      let entries = [];
+      let selectedId = null;
+      let activeFilter = null;
+      let nodePositions = new Map();
+      let graphCamera = { x: 0, y: 0, zoom: 1 };
+      let pointerAction = null;
+      let suppressClick = false;
+      function svg(tag, attrs = {}) {
+        const el = document.createElementNS(svgNS, tag);
+        Object.entries(attrs).forEach(([key, value]) =>
+          el.setAttribute(key, value),
+        );
+        return el;
+      }
+      function label(value, attrs = {}) {
+        const el = svg("text", attrs);
+        el.textContent = value;
+        return el;
+      }
+      function renderDetail(entry) {
+        const box = document.querySelector("#detail");
+        if (!entry) {
+          box.innerHTML =
+            '<div class="detail-tag">STUDY JOURNAL</div><h3>Select a journal node</h3><p>Choose any green entry in the graph to read the full reflection. Source nodes open the linked NVIDIA page.</p>';
+          return;
+        }
+        const topics = entry.topics
+          .map((topic) => `<span class="pill">${esc(topic)}</span>`)
+          .join("");
+        const mood = `<span class="pill">Mood · ${esc(entry.mood)}</span>`;
+        const link = entry.sourceUrl
+          ? `<a class="source-link" href="${esc(entry.sourceUrl)}" target="_blank" rel="noreferrer">Open official source page ↗</a>`
+          : "";
+        box.innerHTML = `<div class="detail-tag">${entry.kind === "source" ? "SAVED NVIDIA SOURCE NOTE" : "FICTIONAL JOURNAL ENTRY"} · ${new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(Date.now() - entry.daysAgo * 86400000))}</div><h3>${esc(entry.title)}</h3><p>${esc(entry.body)}</p><div class="detail-meta">${topics}${mood}</div>${link}`;
+      }
+      function setFilter(type, name) {
+        activeFilter =
+          activeFilter?.type === type && activeFilter.name === name
+            ? null
+            : { type, name };
+        drawGraph();
+        const related = entries.filter(
+          (entry) =>
+            activeFilter &&
+            (type === "topic"
+              ? entry.topics.includes(name)
+              : entry.mood === name),
+        );
+        if (related.length) {
+          selectedId = related[0].id;
+          drawGraph();
+          renderDetail(related[0]);
+        }
+      }
+      function drawGraph() {
+        const graph = document.querySelector("#graph");
+        graph.replaceChildren();
+        nodePositions.clear();
+        const topics = [
+          ...new Set(entries.flatMap((entry) => entry.topics)),
+        ].sort();
+        const moods = [...new Set(entries.map((entry) => entry.mood))].sort();
+        graph.setAttribute("viewBox", "0 0 1060 700");
+        const scene = svg("g");
+        graph.append(scene);
+        const all = [
+          ...entries.map((entry) => ({
+            id: entry.id,
+            name: entry.title,
+            type: entry.kind === "source" ? "source" : "entry",
+            entry,
+          })),
+          ...topics.map((name) => ({
+            id: `topic:${name}`,
+            name,
+            type: "topic",
+          })),
+          ...moods.map((name) => ({ id: `mood:${name}`, name, type: "mood" })),
+        ];
+        all.forEach((node, index) => {
+          const hash = [...node.id].reduce(
+            (value, char) => (value * 31 + char.charCodeAt(0)) >>> 0,
+            7,
+          );
+          const angle = (hash % 6283) / 1000,
+            radius = 75 + (hash % 245);
+          const typeOffset =
+            node.type === "entry" || node.type === "source"
+              ? 0
+              : node.type === "topic"
+                ? 42
+                : 82;
+          const jitter = ((hash >>> 8) % 81) - 40;
+          Object.assign(node, {
+            x: 530 + Math.cos(angle) * (radius + typeOffset),
+            y: 350 + Math.sin(angle) * (radius + typeOffset) + jitter,
+            vx: 0,
+            vy: 0,
+          });
+          nodePositions.set(node.id, node);
+        });
+        const links = [];
+        entries.forEach((entry) => {
+          entry.topics.forEach((topic) =>
+            links.push([entry.id, `topic:${topic}`]),
+          );
+          links.push([entry.id, `mood:${entry.mood}`]);
+        });
+        // Settle a lightweight force layout: connected nodes attract, while every node repels nearby nodes.
+        for (let step = 0; step < 260; step++) {
+          for (let i = 0; i < all.length; i++)
+            for (let j = i + 1; j < all.length; j++) {
+              const a = all[i],
+                b = all[j],
+                dx = a.x - b.x,
+                dy = a.y - b.y,
+                d2 = dx * dx + dy * dy + 0.1;
+              if (d2 < 175 * 175) {
+                const distance = Math.sqrt(d2),
+                  force = Math.min(2.4, 5200 / d2),
+                  fx = (dx / distance) * force,
+                  fy = (dy / distance) * force;
+                a.vx += fx;
+                a.vy += fy;
+                b.vx -= fx;
+                b.vy -= fy;
+              }
+            }
+          links.forEach(([from, to]) => {
+            const a = nodePositions.get(from),
+              b = nodePositions.get(to);
+            if (!a || !b) return;
+            const dx = b.x - a.x,
+              dy = b.y - a.y,
+              distance = Math.hypot(dx, dy) || 1,
+              force = (distance - 132) * 0.012;
+            a.vx += (dx / distance) * force;
+            a.vy += (dy / distance) * force;
+            b.vx -= (dx / distance) * force;
+            b.vy -= (dy / distance) * force;
+          });
+          all.forEach((node) => {
+            node.vx += (530 - node.x) * 0.0014;
+            node.vy += (350 - node.y) * 0.0014;
+            node.vx *= 0.82;
+            node.vy *= 0.82;
+            node.x = Math.max(
+              38,
+              Math.min(1022, node.x + Math.max(-10, Math.min(10, node.vx))),
+            );
+            node.y = Math.max(
+              38,
+              Math.min(662, node.y + Math.max(-10, Math.min(10, node.vy))),
+            );
+          });
+        }
+        const edgeEls = [];
+        links.forEach(([from, to]) => {
+          const a = nodePositions.get(from),
+            b = nodePositions.get(to);
+          if (!a || !b) return;
+          const line = svg("line", {
+            class: `edge ${activeFilter && !((activeFilter.type === "topic" && to === `topic:${activeFilter.name}`) || (activeFilter.type === "mood" && to === `mood:${activeFilter.name}`) || selectedId === from) ? "dim" : ""}`,
+          });
+          scene.append(line);
+          edgeEls.push({ line, from, to });
+        });
+        const nodeEls = new Map();
+        all.forEach((node) => {
+          let dim = false;
+          if (activeFilter) {
+            if (activeFilter.type === "topic") {
+              dim =
+                node.type === "entry" || node.type === "source"
+                  ? !node.entry.topics.includes(activeFilter.name)
+                  : node.type === "topic"
+                    ? node.name !== activeFilter.name
+                    : true;
+            } else {
+              dim =
+                node.type === "entry" || node.type === "source"
+                  ? node.entry.mood !== activeFilter.name
+                  : node.type === "mood"
+                    ? node.name !== activeFilter.name
+                    : true;
+            }
+          }
+          const group = svg("g", {
+            transform: `translate(${node.x} ${node.y})`,
+            class: `node ${node.type}${selectedId === node.id ? " selected" : ""}${dim ? " dim" : ""}`,
+            tabindex: "0",
+            role: "button",
+            "aria-label": node.name,
+          });
+          if (node.type === "source")
+            group.append(
+              svg("rect", { x: -8, y: -8, width: 16, height: 16, rx: 4 }),
+            );
+          else
+            group.append(svg("circle", { r: node.type === "entry" ? 8 : 6 }));
+          const tx = node.type === "entry" || node.type === "source" ? 14 : 10,
+            anchor = "start";
+          group.append(
+            label(node.type === "source" ? `↗ ${node.name}` : node.name, {
+              x: tx,
+              y: 4,
+              "text-anchor": anchor,
+            }),
+          );
+          group.addEventListener("click", () => {
+            if (suppressClick) {
+              suppressClick = false;
+              return;
+            }
+            if (node.type === "topic" || node.type === "mood") {
+              setFilter(node.type, node.name);
+              return;
+            }
+            selectedId = node.id;
+            activeFilter = null;
+            drawGraph();
+            renderDetail(node.entry);
+          });
+          group.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              group.dispatchEvent(new MouseEvent("click"));
+            }
+          });
+          scene.append(group);
+          nodeEls.set(node.id, group);
+        });
+        function sync() {
+          scene.setAttribute(
+            "transform",
+            `translate(${graphCamera.x} ${graphCamera.y}) scale(${graphCamera.zoom})`,
+          );
+          edgeEls.forEach(({ line, from, to }) => {
+            const a = nodePositions.get(from),
+              b = nodePositions.get(to);
+            line.setAttribute("x1", a.x);
+            line.setAttribute("y1", a.y);
+            line.setAttribute("x2", b.x);
+            line.setAttribute("y2", b.y);
+          });
+          nodeEls.forEach((group, id) => {
+            const node = nodePositions.get(id);
+            group.setAttribute("transform", `translate(${node.x} ${node.y})`);
+          });
+        }
+        sync();
+        graph.onpointerdown = (event) => {
+          if (event.button !== 0) return;
+          const target = event.target.closest?.(".node"),
+            nodeId = target
+              ? [...nodeEls.entries()].find(([, el]) => el === target)?.[0]
+              : undefined;
+          pointerAction = {
+            kind: target && nodeId ? "node" : "pan",
+            id: nodeId,
+            moved: false,
+            lastX: event.clientX,
+            lastY: event.clientY,
+            startX: event.clientX,
+            startY: event.clientY,
+          };
+          graph.setPointerCapture(event.pointerId);
+        };
+        graph.onpointermove = (event) => {
+          if (!pointerAction) return;
+          const action = pointerAction,
+            rect = graph.getBoundingClientRect(),
+            dx = ((event.clientX - action.lastX) * 1060) / rect.width,
+            dy = ((event.clientY - action.lastY) * 700) / rect.height;
+          if (
+            Math.abs(event.clientX - action.startX) > 3 ||
+            Math.abs(event.clientY - action.startY) > 3
+          )
+            action.moved = true;
+          if (action.kind === "node") {
+            const point = graph.createSVGPoint();
+            point.x = event.clientX;
+            point.y = event.clientY;
+            const matrix = scene.getScreenCTM();
+            if (matrix) {
+              const world = point.matrixTransform(matrix.inverse()),
+                node = nodePositions.get(action.id);
+              if (node) {
+                node.x = world.x;
+                node.y = world.y;
+              }
+            }
+          } else {
+            graphCamera.x += dx;
+            graphCamera.y += dy;
+          }
+          action.lastX = event.clientX;
+          action.lastY = event.clientY;
+          sync();
+        };
+        graph.onpointerup = graph.onpointercancel = (event) => {
+          if (pointerAction?.moved) {
+            suppressClick = true;
+            window.setTimeout(() => {
+              suppressClick = false;
+            }, 0);
+          }
+          pointerAction = null;
+          try {
+            graph.releasePointerCapture(event.pointerId);
+          } catch {}
+        };
+        graph.onwheel = (event) => {
+          event.preventDefault();
+          const rect = graph.getBoundingClientRect(),
+            x = ((event.clientX - rect.left) * 1060) / rect.width,
+            y = ((event.clientY - rect.top) * 700) / rect.height,
+            worldX = (x - graphCamera.x) / graphCamera.zoom,
+            worldY = (y - graphCamera.y) / graphCamera.zoom;
+          graphCamera.zoom = Math.max(
+            0.45,
+            Math.min(2.6, graphCamera.zoom * Math.exp(-event.deltaY * 0.001)),
+          );
+          graphCamera.x = x - worldX * graphCamera.zoom;
+          graphCamera.y = y - worldY * graphCamera.zoom;
+          sync();
+        };
+      }
+      async function init() {
+        try {
+          document.querySelector("#weightGrid").innerHTML = examWeights
+            .map(
+              ([name, weight]) =>
+                `<div class="weight-label" role="listitem">${esc(name)}</div><div class="weight-track" aria-hidden="true"><div class="weight-bar" style="--weight:${(weight / 15) * 100}%"></div></div><div class="weight-value">${weight}%</div>`,
+            )
+            .join("");
+          const response = await fetch("./entries.json");
+          if (!response.ok) throw new Error("Demo data could not be loaded.");
+          entries = await response.json();
+          document.querySelector("#graphEmpty").hidden = true;
+          document.querySelector("#statEntries").textContent = entries.filter(
+            (entry) => entry.kind === "journal",
+          ).length;
+          document.querySelector("#statSources").textContent = entries.filter(
+            (entry) => entry.kind === "source",
+          ).length;
+          document.querySelector("#statTopics").textContent = new Set(
+            entries.flatMap((entry) => entry.topics),
+          ).size;
+          const sources = document.querySelector("#sourceList");
+          sources.innerHTML = entries
+            .filter((entry) => entry.kind === "source" && entry.sourceUrl)
+            .map(
+              (source) =>
+                `<div class="source-item"><a href="${esc(source.sourceUrl)}" target="_blank" rel="noreferrer">${esc(source.title)} ↗</a><p>${esc(source.body)}</p></div>`,
+            )
+            .join("");
+          drawGraph();
+          renderDetail(
+            entries.find(
+              (entry) => entry.kind === "source" && entry.daysAgo === 0,
+            ) ?? entries[entries.length - 1],
+          );
+        } catch (error) {
+          document.querySelector("#graphEmpty").textContent = error.message;
+        }
+      }
+      init();
+    </script>
+  </body>
+</html>

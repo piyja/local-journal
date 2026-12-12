@@ -1,0 +1,129 @@
+.account-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #e4e8e0;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: #fff;
+  color: #607761;
+  font-size: 10px;
+}
+.refresh-button svg {
+  width: 13px;
+  height: 13px;
+}
+.refresh-button:hover:not(:disabled) {
+  border-color: #b9c9b8;
+  color: #49664d;
+}
+.refresh-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.logout-button {
+  border: 1px solid #e4e8e0;
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: #fff;
+  color: #718071;
+  font-size: 10px;
+}
+.logout-button:hover {
+  border-color: #b9c9b8;
+  color: #49664d;
+}
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f4f5ef;
+}
+.login-card {
+  width: min(100%, 390px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e9ece5;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px #2636290c;
+}
+.login-card > .brand-mark {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 5px;
+}
+.login-card > .eyebrow {
+  margin-top: 5px;
+}
+.login-card h1 {
+  margin: -7px 0 0;
+  color: #344238;
+  font:
+    400 27px Georgia,
+    "Times New Roman",
+    serif;
+}
+.login-card p {
+  margin: -6px 0 6px;
+  color: #879187;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #657366;
+  font-size: 10px;
+}
+.login-card label input {
+  height: 39px;
+  border: 1px solid #e5e9e2;
+  border-radius: 6px;
+  padding: 0 10px;
+  color: #39483c;
+  background: #fff;
+  outline: none;
+}
+.login-card label input:focus {
+  border-color: #91aa8d;
+  box-shadow: 0 0 0 3px #718f7118;
+}
+.login-card .save-button {
+  justify-content: center;
+  min-height: 38px;
+}
+.login-card small {
+  color: #9aa398;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.login-error {
+  color: #a25449;
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  .account-controls {
+    gap: 6px;
+  }
+  .account-controls .local-indicator {
+    font-size: 0;
+    padding: 7px;
+  }
+  .account-controls .refresh-button span {
+    display: none;
+  }
+  .account-controls .refresh-button {
+    padding: 7px;
+  }
+}
